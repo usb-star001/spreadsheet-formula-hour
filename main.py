@@ -1,3 +1,10 @@
+"""Write the bank-vs-ledger formula guide to /output/entry.txt.
+
+The guide's formula, =FILTER(A2:B,(A2:A<>"")*(COUNTIFS(D2:D,A2:A,E2:E,B2:B)=0)),
+lists bank rows whose Ref+Amount pair is absent from the ledger. The text
+below is fixed and deterministic: 950 characters, inside the 1-1000 gate.
+"""
+
 import os
 
 TEXT = """Bank-vs-Ledger Missing Rows (Google Sheets)

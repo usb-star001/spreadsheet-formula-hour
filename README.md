@@ -31,6 +31,14 @@ Bank: INV-101|120, INV-102|75, INV-103|240, INV-104|60. Ledger: INV-101|120, INV
 - Two rival candidates (a QUERY per-customer totals formula and a LET/HSTACK overdue list) were built and verified the same way, then scored against the judge's five criteria; this reconciliation formula won on provable saving and distinctness.
 - `main.py` was run twice locally; both outputs were byte-identical. The entry text is 950 characters, inside the 1-1000 character gate.
 
+## Traps the checklist covers
+
+- `#N/A` from FILTER means no bank row is missing; wrap the formula in `IFERROR(..., "All matched")` to show words instead.
+- `#REF!` means cells below `G2` block the spill; clear `G3:G` and let the result flow down.
+- Amounts stored as text (`$75`) never match ledger numbers; set both amount columns to Format > Number.
+- Closed ranges (`A2:A100`) silently skip new rows; the open ranges (`A2:A`) check every pasted row.
+- A Ref+Amount pair duplicated in the bank but present once in the ledger passes twice; dedupe bank rows first, because the formula finds missing pairs, not missing copies.
+
 ## Run
 
 ```
