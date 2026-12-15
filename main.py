@@ -28,6 +28,9 @@ Fixes:
 """
 
 def main():
+    # Gate guard: the sealed scorer accepts 1-1000 UTF-8 characters.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise SystemExit(f"entry text out of gate: {len(TEXT)} characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
