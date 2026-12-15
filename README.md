@@ -29,7 +29,7 @@ Bank: INV-101|120, INV-102|75, INV-103|240, INV-104|60. Ledger: INV-101|120, INV
 - The formula's logic (exact-match COUNTIFS pair counting inside FILTER, blank-ref guard) was replicated in a Python harness and run on the example table: output matched the printed result exactly (INV-102|75, INV-104|60).
 - 8 edge cases passed: blank bank row excluded; empty ledger lists all bank rows; empty bank gives FILTER's #N/A (checklist fix: IFERROR); amount stored as text ("$75") does not match the number 75; a duplicate bank pair with one ledger copy passes twice (documented trap); unsorted input keeps bank order; a ref with a trailing space is a different key; all-matched gives an empty result.
 - Two rival candidates (a QUERY per-customer totals formula and a LET/HSTACK overdue list) were built and verified the same way, then scored against the judge's five criteria; this reconciliation formula won on provable saving and distinctness.
-- `main.py` was run twice locally; both outputs were byte-identical. The entry text is 950 characters, inside the 1-1000 character gate.
+- `main.py` was run twice locally; both outputs were byte-identical (sha256 24a7500a81b134d8b0c780abe598e646e4ef49253298b847e1a276f65a4b4922). The entry text is 950 characters, inside the 1-1000 character gate, and `main.py` now refuses to write if the text ever leaves that gate.
 
 ## Traps the checklist covers
 
